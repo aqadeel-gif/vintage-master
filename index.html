@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Vintage Spaces | Master Replica</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #F4F1EE;   /* Vintage Paper White */
+            --text-dark: #2C2C2C;  /* Charcoal */
+            --accent: #A69076;     /* Muted Gold/Tan */
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Hide default cursor for our custom one */
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-dark);
+            position: fixed;
+            border-radius: 50%;
+            z-index: 1000;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--accent);
+            position: fixed;
+            border-radius: 50%;
+            z-index: 999;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s ease-out;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 10%;
+            position: absolute;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+        }
+
+        .nav-links { display: flex; list-style: none; }
+        .nav-links li { margin-left: 40px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- HERO SECTION (Layered Layout) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 10%;
+        }
+
+        .hero-image-container {
+            width: 55%;
+            height: 75vh;
+            position: relative;
+            box-shadow: 40px 40px 0 var(--accent); /* The Canva "Floating" background look */
+            overflow: hidden;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(15%);
+        }
+
+        .hero-text {
+            position: absolute;
+            left: 50%;
+            z-index: 10;
+            max-width: 600px;
+        }
+
+        .hero-text span {
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            line-height: 0.85;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        /* --- CONTENT SECTION --- */
+        .section {
+            padding: 150px 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: 1s all ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .text-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .text-content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: 1px solid var(--text-dark);
+            background: transparent;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            transition: 0.4s;
+        }
+        .btn:hover {
+            background: var(--text-dark);
+            color: var(--white);
+        }
+
+        .img-box img {
+            width: 100%;
+            box-shadow: 20px 20px 0 #E5DFD9;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero-text h1 { font-size: 3.5rem; }
+            .hero-image-container { width: 100%; height: 50vh; }
+            .hero-text { position: relative; left: 0; margin-top: 40px; text-align: center; }
+            .section { grid-template-columns: 1fr; text-align: center; }
+            nav { flex-direction: column; gap: 20px; }
+            .nav-links li { margin: 0 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <nav>
+        <div class="logo">THE VINTAGE SPACES</div>
+        <ul class="nav-links">
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#collection">COLLECTION</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-image-container">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=2000" alt="Vintage Interior">
+        </div>
+        <div class="hero-text">
+            <span>CURATED SINCE 2024</span>
+            <h1>Timeless<br>Comfort</h1>
+        </div>
+    </section>
+
+    <section id="about" class="section reveal">
+        <div class="text-content">
+            <h2>Our Story</h2>
+            <p>We believe that every home should tell a story. Our pieces are sourced from hidden corners of the world, bringing history and soul into modern living spaces.</p>
+            <button class="btn">Learn More</button>
+        </div>
+        <div class="img-box">
+            <img src="https://images.unsplash.com/photo-1513519247388-19345ed5d467?q=80&w=1500" alt="Decor">
+        </div>
+    </section>
+
+    <script>
+        // 1. Custom Cursor Logic
+        const dot = document.querySelector('.cursor-dot');
+        const outline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', (e) => {
+            dot.style.top = e.clientY + 'px';
+            dot.style.left = e.clientX + 'px';
+            
+            // The outline follows with a delay via CSS transition
+            outline.style.top = e.clientY + 'px';
+            outline.style.left = e.clientX + 'px';
+        });
+
+        // 2. Scroll Reveal Logic
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                let windowHeight = window.innerHeight;
+                let elementTop = reveals[i].getBoundingClientRect().top;
+                let elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+
+        // 3. Cursor Shrink on Click
+        window.addEventListener('mousedown', () => outline.style.transform = 'translate(-50%, -50%) scale(0.8)');
+        window.addEventListener('mouseup', () => outline.style.transform = 'translate(-50%, -50%) scale(1)');
+    </script>
+</body>
+</html>
